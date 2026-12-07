@@ -1,0 +1,25 @@
+const cors=require('cors');
+const express = require('express');
+const app = express();
+const db=require('./config/db');
+const menuRoutes=require('./routes/menuRoutes');
+const contactRoutes=require('./routes/contactRoutes');
+const adminRoutes=require('./routes/adminRoutes');
+
+db();
+
+app.use(cors());
+app.use(express.json());
+
+app.get('/about', (req, res) => {
+    res.send("Welcome to our Restaurant");
+});
+
+
+app.use('/api/menu',menuRoutes);
+app.use('/api/contact',contactRoutes);
+app.use('/api/admin',adminRoutes);
+
+app.listen(5000, () => {
+    console.log("Server is listening to port 5000");
+});
