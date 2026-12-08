@@ -27,6 +27,10 @@ app.use('/api/menu',menuRoutes);
 app.use('/api/contact',contactRoutes);
 app.use('/api/admin',adminRoutes);
 
-app.listen(5000, () => {
-    console.log("Server is listening to port 5000");
-});
+if (require.main === module) {
+    app.listen(5000, () => {
+        console.log("Server is listening to port 5000");
+    });
+}
+
+module.exports = app;
