@@ -21,7 +21,7 @@ function Contact() {
         setLoading(true);
 
         try {
-            const res = await fetch("http://localhost:5000/api/contact/add", {
+            const res = await fetch("https://savora-jessica-9.vercel.app/api/contact/add", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

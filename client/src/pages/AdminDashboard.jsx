@@ -8,7 +8,7 @@ function AdminDashboard(){
     const [totalMessages,setTotalMessages]=useState(0);
 
     useEffect(()=>{
-       fetch("http://localhost:5000/api/menu")
+       fetch("https://savora-jessica-9.vercel.app/api/menu")
        .then((res)=>res.json())
         .then((data)=>{
         setTotalMenu(data.data.length);
@@ -18,7 +18,7 @@ function AdminDashboard(){
     })
       .catch((err)=>console.log(err));
 
-       fetch("http://localhost:5000/api/contact",
+       fetch("https://savora-jessica-9.vercel.app/api/contact",
        { headers:{
             "Authorization":`Bearer ${sessionStorage.getItem("adminToken")}`
        }})

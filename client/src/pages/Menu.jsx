@@ -26,7 +26,7 @@ function Menu() {
     const [error,setError]=useState("");
     const[success,setSuccess]=useState("");
     useEffect(() => {
-        fetch("http://localhost:5000/api/menu")
+        fetch("https://savora-jessica-9.vercel.app/api/menu")
             .then((res) =>{
                 if(!res.ok){
                     throw new Error("Failed to fetch menu items");
@@ -52,8 +52,8 @@ function Menu() {
         setSuccess("");
 
         const url = editingItem
-            ? `http://localhost:5000/api/menu/${editingItem}`
-            : "http://localhost:5000/api/menu/add";
+            ? `https://savora-jessica-9.vercel.app/api/menu/${editingItem}`
+            : "https://savora-jessica-9.vercel.app/api/menu/add";
 
         const method = editingItem ? "PUT" : "POST";
 
@@ -133,7 +133,7 @@ function Menu() {
         setError("");
         setSuccess("");
 
-        fetch(`http://localhost:5000/api/menu/${id}`, {
+        fetch(`https://savora-jessica-9.vercel.app/${id}`, {
             method: "DELETE",
             headers:{
                 "Authorization":`Bearer ${sessionStorage.getItem("adminToken")}`
@@ -170,7 +170,7 @@ function Menu() {
         setError("");
         setSuccess("");
 
-        fetch(`http://localhost:5000/api/menu/${item._id}`, {
+        fetch(`https://savora-jessica-9.vercel.app/api/menu/${item._id}`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
