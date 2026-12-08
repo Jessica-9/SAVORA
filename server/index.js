@@ -10,7 +10,7 @@ db();
 
 
 app.use(cors({
-  origin: 'https://savora-frontend.vercel.app'
+  origin: 'https://savora-frontend.vercel.app/'
 }));
 
 app.use(express.json());
