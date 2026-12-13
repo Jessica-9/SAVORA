@@ -133,7 +133,7 @@ function Menu() {
         setError("");
         setSuccess("");
 
-        fetch(`https://savora-jessica-9.vercel.app/${id}`, {
+        fetch(`https://savora-jessica-9.vercel.app/api/menu/${id}`, {
             method: "DELETE",
             headers:{
                 "Authorization":`Bearer ${sessionStorage.getItem("adminToken")}`
